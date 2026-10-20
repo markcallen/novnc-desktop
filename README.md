@@ -35,6 +35,12 @@ Use `markcallen.novnc_desktop` in your playbook, as shown below. The [pre-built 
 
 Public AMIs contain the Elementary desktop. Openbox remains available through a private build. AMI IDs differ by region; use the AWS lookup below to find one. See [Releases](https://github.com/markcallen/novnc-desktop/releases) for source release history.
 
+To list all noVNC AMIs owned by your current AWS account, including public and private images, run `bash scripts/list-amis.sh` (requires AWS CLI and `jq`). It prints one table sorted by creation date, newest first. It searches `us-east-1`, `us-east-2`, `us-west-1`, `us-west-2`, and `ca-central-1` by default. Set `REGIONS` to a space- or comma-separated list to search other regions. Private AMIs require credentials for their owner account.
+
+To preview private AMIs eligible for cleanup in one region, run `bash scripts/cleanup-amis.sh --region us-east-1 --environment all --private --dry-run`. With `--environment all`, this includes older private AMIs that lack tags; they appear as `untagged` in the preview. The cleanup script deletes matching AMIs and their snapshots when run without `--dry-run`; it prompts before deleting. Run it separately for each region you want to clean.
+
+To preview public AMI cleanup while keeping the two newest in a region, run `bash scripts/cleanup-amis.sh --region us-east-1 --environment all --public --keep 2 --dry-run`. The `--public` option selects only public AMIs owned by your account with the configured name prefix; its `--keep` count applies to the region as a whole. Remove `--dry-run` only after reviewing the selected AMIs and snapshots. Run it separately in each region.
+
 The AMI is already provisioned. It boots with a self-signed HTTPS certificate and generates a desktop access URL using its public hostname or IP. You can add a trusted certificate later.
 
 ### Launch workflow
