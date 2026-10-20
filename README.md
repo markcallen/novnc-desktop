@@ -82,10 +82,11 @@ To build both variants privately or publish Elementary:
 # Build private AMIs (default)
 ./scripts/build-ami.sh
 
-# Build a public Elementary AMI for distribution
-AMI_PUBLIC=true AMI_ENVIRONMENT=production ./scripts/build-ami.sh
+# Build and copy a public Elementary AMI across all five target regions
+REGIONS='us-east-1 us-east-2 us-west-1 us-west-2 ca-central-1' \
+  bash scripts/build-ami-multi-region.sh --public
 
-# Custom prefix and region
+# Build a public AMI in only one region when specifically needed
 AMI_NAME_PREFIX=my-novnc AWS_REGION=us-west-2 AMI_PUBLIC=true ./scripts/build-ami.sh
 ```
 
@@ -98,7 +99,7 @@ AMI_NAME_PREFIX=my-novnc AWS_REGION=us-west-2 AMI_PUBLIC=true ./scripts/build-am
 | `AMI_PUBLIC`      | `false`                      | Build and publish only the Elementary AMI when `true`         |
 | `AMI_ENVIRONMENT` | `test`                       | `Environment` tag value; set `production` for public releases |
 
-Building requires Packer, Ansible, and AWS credentials with EC2 and AMI permissions. Developers can use `pnpm build:ami:public` for the same public command. See [Building AMIs with Packer](docs/packer-build.md) for prerequisites and advanced options.
+Building requires Packer, Ansible, and AWS credentials with EC2 and AMI permissions. The multi-region script defaults to `us-east-1`, `us-east-2`, and `us-west-2`; set `REGIONS` as above to include `us-west-1` and `ca-central-1`. Run it with `--dry-run` to preview the Packer command. `pnpm build:ami:public` is a single-region build. See [Building AMIs with Packer](docs/packer-build.md) for prerequisites and advanced options.
 
 ## Ansible role usage
 

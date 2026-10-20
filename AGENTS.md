@@ -30,6 +30,23 @@ These project decisions take precedence over generic generated setup rules:
 - The smoke path provisions a real EC2 host with Terraform and Ansible; do not add Docker Compose smoke infrastructure solely to satisfy a generated default.
 - Molecule is not part of the current Ansible validation path. Use the existing `ansible-lint`, `yamllint`, and smoke checks; add Molecule only if role-level scenarios are deliberately introduced.
 
+## AMI Operations
+
+- Verify the AWS account before remote AMI operations. This repository's AMIs are owned by account `819363892004`; AMI IDs and public/private state are regional.
+- List all owned noVNC AMIs with `bash scripts/list-amis.sh`. It prints one table, newest first, across `us-east-1`, `us-east-2`, `us-west-1`, `us-west-2`, and `ca-central-1`. Set `REGIONS` to override that list. The script needs AWS CLI and `jq`.
+- Use `scripts/cleanup-amis.sh` one region at a time. Preview all private AMIs with `bash scripts/cleanup-amis.sh --region us-east-1 --environment all --private --dry-run`. This includes older private AMIs without tags.
+- Preview public AMI cleanup with `bash scripts/cleanup-amis.sh --region us-east-1 --environment all --public --keep 2 --dry-run`. With `--public`, `--keep 2` retains the two newest public AMIs **in that region**, across variants. Run the same command for each target region. Remove `--dry-run` only for an authorized deletion; the script prompts, deregisters selected AMIs, and deletes their snapshots. Never use `--environment all` alone when the intent is public-only or private-only cleanup.
+- For an authorized **public AMI build**, default to `scripts/build-ami-multi-region.sh --public`, with the full target region list specified explicitly:
+
+  ```bash
+  REGIONS='us-east-1 us-east-2 us-west-1 us-west-2 ca-central-1' \
+    bash scripts/build-ami-multi-region.sh --public --dry-run
+  REGIONS='us-east-1 us-east-2 us-west-1 us-west-2 ca-central-1' \
+    bash scripts/build-ami-multi-region.sh --public
+  ```
+
+  The script builds Elementary in the primary region and copies it to the others. Its built-in default covers only `us-east-1`, `us-east-2`, and `us-west-2`, so set `REGIONS` when all five are intended. `scripts/build-ami.sh` and `pnpm build:ami:public` are single-region commands; use them only when the task explicitly calls for one region.
+
 ## Verification Chain
 
 This repository uses a three-level chain so agents can answer "is requirement X
