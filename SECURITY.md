@@ -57,5 +57,18 @@ credentials as sensitive.
 - Limit logs and diagnostic artifacts to operational data. Do not record token
   URLs, cookies, signing secrets, Terraform state, SSH keys, or AWS credentials.
   Collect service status through the smoke checks and systemd when debugging a
-  test instance; delete local smoke artifacts under the repository's existing
-  retention practice.
+  test instance.
+
+## Smoke artifact retention
+
+- Keep screenshots, videos, traces, and HTML reports in `.smoke-artifacts/`,
+  `test-results/`, or `playwright-report/` for at most seven days after a test
+  run. The person who ran the test removes them after reviewing the failure,
+  or by that deadline. These directories may contain captured desktop content.
+- Keep `.smoke-artifacts/verification.json` while it is the current evidence
+  for its recorded commit and AMI. Replace it with the next run's manifest, or
+  remove it when that AMI is retired. A manifest for another commit or AMI is
+  stale evidence even if the file is still present.
+- Artifact expiry is a manual responsibility; the repository does not yet
+  enforce it automatically. Limit local access to the test operator and avoid
+  copying these files into issue comments or public CI artifacts.
