@@ -77,22 +77,22 @@ data "aws_ami" "ubuntu" {
 }
 
 locals {
-  stack_name          = terraform.workspace == "default" ? var.stack_name : terraform.workspace
-  resource_name       = "${var.name_prefix}-${local.stack_name}"
-  http_ingress_ports  = distinct([80, var.novnc_http_port])
-  https_ingress_ports = distinct([443, var.novnc_https_port])
-  novnc_hostname_trim = trimspace(var.novnc_hostname)
-  tls_zone_normalized = trimsuffix(trimspace(var.tls_zone), ".")
+  stack_name             = terraform.workspace == "default" ? var.stack_name : terraform.workspace
+  resource_name          = "${var.name_prefix}-${local.stack_name}"
+  http_ingress_ports     = distinct([80, var.novnc_http_port])
+  https_ingress_ports    = distinct([443, var.novnc_https_port])
+  novnc_hostname_trim    = trimspace(var.novnc_hostname)
+  tls_zone_normalized    = trimsuffix(trimspace(var.tls_zone), ".")
   tls_enabled            = local.tls_zone_normalized != ""
   generated_tls_hostname = local.tls_enabled ? "${random_pet.tls_host[0].id}.${local.tls_zone_normalized}" : ""
   effective_novnc_hostname = local.generated_tls_hostname != "" ? local.generated_tls_hostname : (
     local.novnc_hostname_trim != "" ? local.novnc_hostname_trim : null
   )
   user_data_json = jsonencode({
-    novnc_http_port   = var.novnc_http_port
-    novnc_https_port  = var.novnc_https_port
-    novnc_hostname    = local.effective_novnc_hostname
-    novnc_use_certbot = var.novnc_use_certbot
+    novnc_http_port     = var.novnc_http_port
+    novnc_https_port    = var.novnc_https_port
+    novnc_hostname      = local.effective_novnc_hostname
+    novnc_use_certbot   = var.novnc_use_certbot
     novnc_certbot_email = trimspace(var.novnc_certbot_email) != "" ? var.novnc_certbot_email : null
   })
   selected_subnet_id = try([

@@ -163,6 +163,7 @@ Read and follow these rule files in `.codex/rules/` when they apply:
 - `.codex/rules/common/cicd.md` — Rules for common/cicd
 - `.codex/rules/common/git-hooks.md` — Rules for common/git-hooks
 - `.codex/rules/common/testing-process.md` — Rules for common/testing-process
+- `.codex/rules/common/sdlc-tools.md` — Rules for common/sdlc-tools
 - `.codex/rules/typescript/typescript-linting.md` — Rules for typescript/linting
 - `.codex/rules/typescript/typescript-testing.md` — Rules for typescript/testing
 - `.codex/rules/ansible/ansible-linting.md` — Rules for ansible/linting

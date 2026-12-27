@@ -1,4 +1,4 @@
-<!-- ballast:rule id="terraform/testing" version="5.21.3" checksum="2580708fb3d91604d4dcf98ea206620f676aa68dcd8cf287527f1788765a4fd5" -->
+<!-- ballast:rule id="terraform/testing" version="6.0.0" checksum="2580708fb3d91604d4dcf98ea206620f676aa68dcd8cf287527f1788765a4fd5" -->
 # Terraform Testing Rules
 
 ## Your Responsibilities

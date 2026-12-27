@@ -1,4 +1,4 @@
-<!-- ballast:rule id="ansible/linting" version="5.21.3" checksum="958e5c1142407551ef07e6f91465f1d64c2bc887dca14c41d69061ed9dee81e0" -->
+<!-- ballast:rule id="ansible/linting" version="6.0.0" checksum="958e5c1142407551ef07e6f91465f1d64c2bc887dca14c41d69061ed9dee81e0" -->
 # Ansible Linting Rules
 
 ## Your Responsibilities
