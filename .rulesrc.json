@@ -10,13 +10,14 @@
     "git-hooks",
     "linting",
     "testing",
-    "testing-process"
+    "testing-process",
+    "sdlc-tools"
   ],
   "skills": [
     "github-health-check",
     "ballast-audit"
   ],
-  "ballastVersion": "5.21.3",
+  "ballastVersion": "6.0.0",
   "languages": [
     "typescript",
     "ansible",

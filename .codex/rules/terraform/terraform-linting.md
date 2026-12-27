@@ -1,4 +1,4 @@
-<!-- ballast:rule id="terraform/linting" version="5.21.3" checksum="6e7d93b46fc7ff519934b499e05ad8d62f2b630f54e1f41436babf9ef0c86ef1" -->
+<!-- ballast:rule id="terraform/linting" version="6.0.0" checksum="6e7d93b46fc7ff519934b499e05ad8d62f2b630f54e1f41436babf9ef0c86ef1" -->
 # Terraform Linting Rules
 
 ## Your Responsibilities

@@ -18,6 +18,7 @@ rules:
     forbid-implicit-octal: true
     forbid-explicit-octal: true
 ignore: |
+  .ballast/
   node_modules/
   smoke/
   playwright-report/

@@ -1,4 +1,4 @@
-<!-- ballast:rule id="ansible/testing" version="5.21.3" checksum="97e7794a5a876c5f6a85d9f3d10aa45f0696b05a63cd59769fabfc2a62cd0157" -->
+<!-- ballast:rule id="ansible/testing" version="6.0.0" checksum="97e7794a5a876c5f6a85d9f3d10aa45f0696b05a63cd59769fabfc2a62cd0157" -->
 # Ansible Testing Rules
 
 ## Your Responsibilities
